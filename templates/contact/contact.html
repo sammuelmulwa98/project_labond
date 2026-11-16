@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block content %}
+<section class="max-w-5xl mx-auto px-6 py-12">
+    <h2 class="text-3xl font-bold text-center text-gray-900 mb-8">Get in Touch</h2>
+
+    <!-- Manager & Developer -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <!-- Manager -->
+        <div class="bg-white shadow rounded-lg p-6 text-center">
+            <img src="{% static 'images/profiles/john.jpg' %}" alt="Manager" 
+                class="w-24 h-24 mx-auto rounded-full mb-4">
+            <h3 class="text-xl font-semibold">JOHN NEWTON OMULAKO</h3>
+            <p class="text-indigo-500 text-[18px] font-bold">--- Manager ---</p>
+            <p class="mt-2 text-gray-600">Visionary leader behind La’Bond.</p>
+            <p class="text-gray-500 text-sm mt-2">📞 +254 759209975</p>
+            <p class="text-gray-500 text-sm">📧 labondweconnect@gmail.com</p>
+        </div>
+
+        <!-- Developer -->
+        <div class="bg-white shadow rounded-lg p-6 text-center">
+            <img src="{% static 'images/profiles/musa.jpg' %}" alt="Developer" 
+                class="w-24 h-24 mx-auto rounded-full mb-4">
+            <h3 class="text-xl font-semibold">SAMMUEL MULWA</h3>
+            <p class="text-indigo-500 text-[18px] font-bold">--- Lead Developer ---</p>
+            <p class="mt-2 text-gray-600">Passionate about building clean, modern web apps.</p>
+            <p class="text-gray-500 text-sm mt-2">📞 +254 703199469</p>
+            <p class="text-gray-500 text-sm">📧 krakencodes9988@gmail.com</p>
+        </div>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="bg-gray-100 shadow rounded-lg p-6 mb-12 text-center">
+        <img src="{% static 'images/logos/labond_logo_0.png' %}" alt="La'Bond" 
+            class="w-24 h-24 mx-auto rounded-full mb-4">
+        <h3 class="text-xl font-semibold">LA'BOND (WE CONNECT)</h3>
+        <h3 class="text-lg font-bold mb-4 text-indigo-500">-- Contact Information --</h3>
+        <p class="text-gray-600">📧 labondweconnect@gmail.com</p>
+        <p class="text-gray-600">📞 +254 759209975</p>
+        <p class="text-gray-600">📧 krakencodes9988@gmail.com</p>
+        <p class="text-gray-600">📞 +254 703199469</p>
+        <p class="text-gray-600">📍 Nairobi, Kenya</p>
+    </div>
+
+    <!-- Social Media -->
+    <div class="bg-white shadow rounded-lg p-6 mb-12">
+        <h3 class="text-lg font-bold mb-4">Follow Us</h3>
+        <div class="flex flex-wrap gap-6 text-gray-500 justify-center">
+            <a href="https://share.google/FfGfuAhUAvBmDCUDz" 
+               class="flex flex-col items-center hover:text-red-500">
+                <i class="fab fa-google fa-2x mb-1"></i><span>Google</span>
+            </a>
+            <a href="https://www.tiktok.com/@labond.we.connect?_t=ZM-90BCiMjeLet&_r=1" 
+               class="flex flex-col items-center hover:text-pink-500">
+                <i class="fab fa-tiktok fa-2x mb-1"></i><span>TikTok</span>
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61577177849897" 
+               class="flex flex-col items-center hover:text-blue-600">
+                <i class="fab fa-facebook fa-2x mb-1"></i><span>Facebook</span>
+            </a>
+            <a href="https://www.instagram.com/labondweconnect?igsh=MTF5aHJjNXZoODR4Nw==" 
+               class="flex flex-col items-center hover:text-pink-600">
+                <i class="fab fa-instagram fa-2x mb-1"></i><span>Instagram</span>
+            </a>
+            <a href="https://youtube.com/@iambondofficial?si=a4oiglvWXK0Go7J2" 
+               class="flex flex-col items-center hover:text-red-600">
+                <i class="fab fa-youtube fa-2x mb-1"></i><span>YouTube</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="bg-gray-100 shadow rounded-lg p-6">
+        <h3 class="text-lg font-bold mb-4">Send Us a Message</h3>
+        <form method="post">
+            {% csrf_token %}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input type="text" name="name" placeholder="Your Name" class="p-3 border rounded w-full">
+                <input type="email" name="email" placeholder="Your Email" class="p-3 border rounded w-full">
+                <input type="text" name="phone" placeholder="Your Phone (optional)" class="p-3 border rounded w-full">
+                <input type="text" name="subject" placeholder="Subject" class="p-3 border rounded w-full">
+            </div>
+            <textarea name="message" rows="5" placeholder="Your Message"
+                class="p-3 border rounded w-full mt-4"></textarea>
+            <button type="submit"
+                class="bg-indigo-600 text-white px-6 py-2 rounded mt-4 hover:bg-indigo-700">
+                Send Message
+            </button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}

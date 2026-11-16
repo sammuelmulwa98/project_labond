@@ -1,0 +1,101 @@
+[
+  {
+    "model": "notifications.notification",
+    "pk": 1,
+    "fields": {
+      "user": 1,
+      "message": "Hey Alexander, your subscription has been renewed successfully!",
+      "is_read": false,
+      "created_at": "2025-09-20T10:15:00Z",
+      "dismissed_by": []
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 2,
+    "fields": {
+      "user": 1,
+      "message": "Alexander, check out our latest blog post on project updates.",
+      "is_read": true,
+      "created_at": "2025-09-21T09:00:00Z",
+      "dismissed_by": []
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 3,
+    "fields": {
+      "user": 2,
+      "message": "Cleopatra, your profile was updated successfully.",
+      "is_read": false,
+      "created_at": "2025-09-22T11:30:00Z",
+      "dismissed_by": []
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 4,
+    "fields": {
+      "user": 2,
+      "message": "Cleopatra, don’t miss our new service launches this week.",
+      "is_read": false,
+      "created_at": "2025-09-23T15:45:00Z",
+      "dismissed_by": []
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 5,
+    "fields": {
+      "user": 5,
+      "message": "Tec-rat, you have earned a new achievement badge.",
+      "is_read": false,
+      "created_at": "2025-09-24T08:20:00Z",
+      "dismissed_by": []
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 6,
+    "fields": {
+      "user": 5,
+      "message": "Tec-rat, remember to verify your email address.",
+      "is_read": true,
+      "created_at": "2025-09-25T14:10:00Z",
+      "dismissed_by": []
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 7,
+    "fields": {
+      "user": null,
+      "message": "🚀 Big news! We’ve just launched our brand new service offering.",
+      "is_read": false,
+      "created_at": "2025-09-20T07:00:00Z",
+      "dismissed_by": []
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 8,
+    "fields": {
+      "user": null,
+      "message": "📢 Maintenance scheduled for Sept 30, 2025. Expect short downtimes.",
+      "is_read": false,
+      "created_at": "2025-09-21T16:00:00Z",
+      "dismissed_by": []
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 9,
+    "fields": {
+      "user": null,
+      "message": "🎉 Thank you for being part of La’Bond! We’ve reached 1,000 users!",
+      "is_read": false,
+      "created_at": "2025-09-22T18:30:00Z",
+      "dismissed_by": []
+    }
+  }
+]

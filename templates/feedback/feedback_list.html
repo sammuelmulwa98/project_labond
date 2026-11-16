@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-6 py-10">
+    <h2 class="text-2xl font-bold mb-6">Rate & Review La'Bond</h2>
+
+    <!-- Feedback Form -->
+    <form method="post" class="bg-white shadow p-6 rounded mb-10">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <!-- Star Rating -->
+        <div class="mb-4">
+            <label class="font-semibold">Star Rating:</label>
+            <div id="star-rating" class="flex space-x-2 text-2xl cursor-pointer">
+                {% for i in "12345"|make_list %}
+                <span class="star" data-value="{{ i }}">☆</span>
+                {% endfor %}
+            </div>
+            {{ form.rating }}  <!-- hidden input -->
+        </div>
+
+        <div class="mb-4">
+            <label class="font-semibold">Comment:</label>
+            {{ form.comment }}
+        </div>
+
+        <div class="flex space-x-3">
+            <button type="submit"
+                class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                Post
+            </button>
+            <button type="reset"
+                class="bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
+                Clear
+            </button>
+        </div>
+    </form>
+
+    <!-- All Reviews -->
+    <h2 class="text-2xl font-bold mb-6">All La'Bond Ratings & Reviews</h2>
+
+    {% for fb in feedbacks %}
+    <div class="bg-white shadow p-6 rounded mb-4 flex flex-col md:flex-row">
+        <!-- Profile -->
+        <div class="flex items-center md:w-1/4">
+            {% if fb.user.profile.profile_picture %}
+                <img src="{{ fb.user.profile.profile_picture.url }}"
+                    alt="{{ fb.user.username }}"
+                    class="w-16 h-16 rounded-full mr-4">
+            {% else %}
+                <img src="{% static 'images/default_profile/h_bird.jpg' %}"
+                    alt="Default profile"
+                    class="w-16 h-16 rounded-full mr-4">
+            {% endif %}
+            <div>
+                <p class="font-semibold">{{ fb.user.get_full_name|default:fb.user.username }}</p>
+                <p class="text-gray-500 text-sm">@{{ fb.user.username }}</p>
+            </div>
+        </div>
+
+        <!-- Rating & Comment -->
+        <div class="md:flex-1 md:ml-6 mt-4 md:mt-0">
+            <p class="font-semibold">Rating:
+                <span class="text-yellow-500">
+                    {% for i in "12345"|make_list %}
+                        {% if i|add:"0" <= fb.rating %}
+                            ★
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </span>
+            </p>
+            <p class="mt-2">{{ fb.comment }}</p>
+            <p class="text-gray-400 text-sm mt-2">Posted on {{ fb.created_at|date:"M d, Y" }}</p>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-gray-500">No reviews yet. Be the first to review!</p>
+    {% endfor %}
+</section>
+
+<!-- JS for star rating -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const stars = document.querySelectorAll("#star-rating .star");
+        const ratingInput = document.querySelector("input[name='rating']");
+        
+        stars.forEach(star => {
+            star.addEventListener("click", function () {
+                let value = this.getAttribute("data-value");
+                ratingInput.value = value;
+    
+                // update stars UI
+                stars.forEach(s => {
+                    if (s.getAttribute("data-value") <= value) {
+                        s.textContent = "★"; // filled
+                        s.classList.add("text-yellow-500");
+                    } else {
+                        s.textContent = "☆"; // empty
+                        s.classList.remove("text-yellow-500");
+                    }
+                });
+            });
+        });
+    });
+</script>
+
+{% endblock %}

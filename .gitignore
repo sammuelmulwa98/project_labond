@@ -1,0 +1,36 @@
+
+# Virtual environments
+venv/
+env/
+labond_env/
+.venv/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# IDE configuration
+.idea/
+.vscode/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Django database
+db.sqlite3
+db.sqlite3-journal
+
+# User uploads
+media/
+
+# Generated static files
+staticfiles/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

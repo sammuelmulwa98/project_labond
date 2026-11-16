@@ -1,0 +1,115 @@
+{% load static %}
+
+<div class="max-w-7x1 mx-auto px-6 py-8 space-y-8">
+    
+    <!-- labond_info_links_letter -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- labond_info -->
+        <div class="flex flex-col items-center md:items-start">
+            <a href="/" class="flex items-center space-x-3">
+                <img src="{% static 'images/logos/labond_logo_0.png' %}" 
+                    alt="La'Bond Logo" 
+                    class="h-16 w-16 object-contain rounded-full border-1 border-gary-300">
+                <h2 class="text-2xl font-bold text-blue-600">La'Bond</h2>
+            </a>
+            <p class="mt-2 text-gray-400 text-center md:text-left max-w-md">
+                Your Partner in Branding, Design, and Growth.
+            </p>
+        </div>
+        
+
+        <!-- footer_links -->
+        <div>
+            <h2 class="text-lg font-bold">Quick Links</h2>
+            <ul class="mt-2 space-y-1 text-gray-400">
+                <li><a href="{% url 'core:homepage' %}" class="hover:text-white hover:underline">Homepage</a></li>
+                <li><a href="/services/" class="hover:text-white hover:underline">Services</a></li>
+                <li><a href="/blog/" class="hover:text-white hover:underline">Blog</a></li>
+                <li><a href="/about/" class="hover:text-white hover:underline">About Us</a></li>
+            </ul>
+        </div>
+
+        <!-- newsletter -->
+        <div>
+            <h2 class="text-lg font-bold">Newsletter</h2>
+            <form action="{% url 'newsletter:subscribe' %}" method="post" class="mt-2 flex">
+                {% csrf_token %}
+                <input type="email" name="email" required placeholder="Enter your email" 
+                    class="w-full px-3 py-2 rounded-l bg-gray-800 text-gray-200 focus:outline-none">
+                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-r hover:bg-blue-700">
+                    Subscribe
+                </button>  
+            </form>
+        </div>
+
+    </div>
+
+    <!-- contact_media -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- contacts -->
+        <div>
+            <h2 class="text-lg font-bold">Contact</h2>
+            <p class="text-gray-400">Email: labondweconnect@gmail.com</p>
+            <p class="text-gray-400">Phone: +254 759209975</p>
+            <p class="text-gray-400">Email: krakencodes9988@gmail.com</p>
+            <p class="text-gray-400">Phone: +254 703199469</p>
+        </div>
+        <!-- media_handles -->
+        <div>
+            <h2 class="text-lg font-bold">Follow Us</h2>
+            <div class="flex space-x-6 mt-4 text-gray-400">
+                <!-- Google -->
+                <a href="https://share.google/FfGfuAhUAvBmDCUDz" 
+                    class="flex flex-col items-center hover:text-white">
+                    <i class="fab fa-google fa-2x mb-1"></i>
+                    <span class="text-sm">Google</span>
+                </a>
+        
+                <!-- TikTok -->
+                <a href="https://www.tiktok.com/@labond.we.connect?_t=ZM-90BCiMjeLet&_r=1" 
+                    class="flex flex-col items-center hover:text-white">
+                    <i class="fab fa-tiktok fa-2x mb-1"></i>
+                    <span class="text-sm">TikTok</span>
+                </a>
+        
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/profile.php?id=61577177849897" 
+                    class="flex flex-col items-center hover:text-white">
+                    <i class="fab fa-facebook fa-2x mb-1"></i>
+                    <span class="text-sm">Facebook</span>
+                </a>
+        
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/labondweconnect?igsh=MTF5aHJjNXZoODR4Nw==" 
+                    class="flex flex-col items-center hover:text-white">
+                    <i class="fab fa-instagram fa-2x mb-1"></i>
+                    <span class="text-sm">Instagram</span>
+                </a>
+        
+                <!-- YouTube -->
+                <a href="https://youtube.com/@iambondofficial?si=a4oiglvWXK0Go7J2" 
+                    class="flex flex-col items-center hover:text-white">
+                    <i class="fab fa-youtube fa-2x mb-1"></i>
+                    <span class="text-sm">YouTube</span>
+                </a>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- legal_links -->
+    <div>
+        <ul class="flex flex-wrap gap-4 text-gray-400 text-sm">
+            <li><a href="{% url 'legal:terms' %}" class="hover:text-white hover:underline">Terms of Service</a></li>
+            <li><a href="{% url 'legal:privacy' %}" class="hover:text-white hover:underline">Privacy Policy</a></li>
+            <li><a href="{% url 'legal:cookies' %}" class="hover:text-white hover:underline">Cookies</a></li>
+        </ul>   
+    </div>
+
+    <!-- copyright -->
+    <div class="text-center text-gray-500 text-sm">
+        &copy; 2025 La'Bond. All rights reserved. <br>
+        Made with ❤️ by ™ Kraken Codes & Animations Ltd.
+    </div>
+</div>

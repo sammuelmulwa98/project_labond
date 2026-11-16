@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<section class="py-16 max-w-6x1 nx-auto  px-6">
+    <h2 class="text-3x1 font-bold text-center mb-8">Latest Blog Posts</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+        {% for post in posts %}
+            <div class="bg-white shadow rounded-lg p-6">
+                {% if post.cover_image %}
+                <img src="{{ post.cover_image_thumbnail.url }}" alt="{{ post.title }}" class="rounded mb-4 w-[1920px]">
+                {% endif %}
+                <h3 class="text-xl font-semibold">{{ post.title }}</h3>
+                <p class="text-gray-600 mt-2">{{ post.content | truncatewords:25 }}</p>
+                <a href="{% url 'blog:post_detail' post.slug %}" 
+                    class="mt-4 inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                    Read More
+                </a>
+            </div>
+        {% empty %}
+        <p class="text-gray-500">No blog posts available yet.</p>
+        {% endfor %}    
+    </div>
+</section>
+
+{% endblock %}

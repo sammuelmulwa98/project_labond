@@ -1,0 +1,163 @@
+{% load notification_tags %}
+
+{% load static %}
+
+<!--suppress ALL -->
+<nav class="bg-white border-b border-gray-200">
+    <div class="max-w-7x1 mx-auto px-4 sm:px-6 lg:px-8 bg-gray-100">
+        <div class="flex justify-between h-16 bg-gray-100">
+
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <!-- Logo image -->
+                <a href="/" class="flex items-center space-x-2">
+                    <img src="{% static 'images/logos/labond_logo_0.png' %}" 
+                        alt="La'Bond Logo" 
+                        class="h-10 w-10 object-contain rounded-full border-1 border-gray-300">
+                    <span class="text-2xl font-bold text-blue-600">La'Bond</span>
+                </a>
+            </div>
+            
+
+            <!-- Navigation Links -->
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="/" class="hover:text-blue-600">Homepage</a>
+
+                <!-- Services Dropdown -->
+                <div class="relative group">
+                    <button onclick="window.location.href='/services/'" class="hover:text-blue-600">Services ▾</button>
+                    <div class="absolute left-0 w-56 top-full text-gray-800 hidden group-hover:block bg-white shadow-lg rounded-lg mt-0 z-50">
+                        <a href="{% url 'tshirts:tshirts' %}" class="block px-4 py-2 hover:bg-gray-100">La'Bond T-shirts</a>
+                        <a href="{% url 'contact:contact_page' %}" class="block px-4 py-2 hover:bg-gray-100">Brand & Business Reviews</a>
+                        <a href="{% url 'contact:contact_page' %}" class="block px-4 py-2 hover:bg-gray-100">Web Design & Development</a>
+                    </div>
+                </div>
+
+                <a href="/blog/" class="hover:text-blue-600">Blog</a>
+
+                <!-- About Dropdown -->
+                <div class="relative group">
+                    <button class="hover:text-blue-600">About ▾</button>
+                    <div class="absolute left-0 w-56 top-full text-gray-800 hidden group-hover:block bg-white shadow-lg rounded-lg mt-0 z-50">
+                        <a href="{% url 'core:about' %}" class="block px-4 py-2 hover:bg-gray-100">About La'Bond</a>
+                        <a href="{% url 'feedback:feedback_list' %}" class="block px-4 py-2 hover:bg-gray-100">Feedback & Reviews</a>
+                        <a href="{% url 'contact:contact_page' %}" class="block px-4 py-2 hover:bg-gray-100">Contacts</a>
+                    </div>
+                </div>
+
+                <!-- <a href="/notifications/" class="hover:text-blue-600">Notifications</a> -->
+                <li class="relative">
+                    <a href="{% url 'notifications:notification_list' %}" class="hover:text-indigo-600">
+                        Notifications
+                        {% if request.user.is_authenticated %}
+                            {% unread_notifications request.user as unread %}
+                            {% if unread > 0 %}
+                                <span class="absolute -top-2 -right-3 bg-red-600 text-white text-xs font-bold rounded-full px-2">
+                                    {{ unread }}
+                                </span>
+                            {% endif %}
+                        {% endif %}
+                    </a>
+                </li>
+                
+            </div>
+
+            <!-- User Profile -->
+            <div class="flex items-center space-x-4">
+                {% if user.is_authenticated %}
+                <div class="flex items-center space-x-4 bg-gray-50 p-3 rounded-lg shadow">
+                    <!-- Profile Picture -->
+                    <div>
+                        <img src="{{ request.user.profile.profile_picture.url }}" 
+                            alt="Profile" 
+                            class="w-12 h-12 rounded-full border-2 border-gray-300">
+                    </div>
+                
+                    <!-- Name & Username (stacked) -->
+                    <div class="flex flex-col">
+                        <span class="font-semibold text-gray-900">
+                            {{ request.user.get_full_name|default:request.user.username }}
+                        </span>
+                        <span class="text-sm text-gray-600 font-bold text-indigo-500">
+                            @{{ request.user.username }}
+                        </span>
+                    </div>
+                
+                    <!-- Buttons (stacked) -->
+                    <div class="flex flex-col items-end space-y-0.5 ml-auto w-18">
+                        <!-- Profile Button -->
+                        <a href="{% url 'accounts:profile' %}" 
+                            class="w-full text-center bg-blue-400 text-white text-sm px-3 py-1 rounded-md hover:bg-blue-700 transition">
+                            Profile
+                        </a>
+
+                        <!-- Logout Button -->
+                        <form method="post" action="{% url 'accounts:logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" 
+                                class="w-full text-center bg-red-400 text-white text-sm px-3 py-1 rounded-md hover:bg-red-600 transition">
+                                Logout
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                {% else %}
+                    <div class="flex items-center space-x-3">
+                        <a href="{% url 'accounts:login' %}" 
+                            class="text-sm px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                            Login
+                        </a>
+                        <a href="{% url 'accounts:register' %}" 
+                            class="text-sm px-3 py-2 bg-gray-300 text-gray-800 rounded hover:bg-blue-700 hover:text-white">
+                            Register
+                        </a>
+                    </div>
+                {% endif %}    
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="md:hidden flex items-center">
+                <button id="mobile-menu-button" class="focus:outline-none">
+                    ☰
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-3 space-y-1">
+        <a href="/" class="block hover:text-blue-600 font-semibold hover:underline">Homepage</a>
+
+        <!-- Services Dropdown -->
+        <div>
+            <a href="/services/" class="block hover:text-blue-600 font-semibold hover:underline">Services</a>
+            <div class="ml-4 mt-1 space-y-1 text-sm">
+                <a href="{% url 'tshirts:tshirts' %}" class="block hover:text-blue-600 hover:underline">La'Bond T-shirts</a>
+                <a href="{% url 'contact:contact_page' %}" class="block hover:text-blue-600 hover:underline">Brand &amp; Business Reviews</a>
+                <a href="{% url 'contact:contact_page' %}" class="block hover:text-blue-600 hover:underline">Web Design &amp; Development</a>
+            </div>
+        </div>
+
+        <a href="/blog/" class="block hover:text-blue-600 font-semibold hover:underline">Blog</a>
+
+        <!-- About Dropdown -->
+        <div>
+            <a href="/about/" class="block hover:text-blue-600 font-semibold hover:underline">About</a>
+            <div class="ml-4 mt-1 space-y-1 text-sm">
+                <a href="/about/" class="block hover:text-blue-600 hover:underline">About La'Bond</a>
+                <a href="/feedback/" class="block hover:text-blue-600 hover:underline">Feedback &amp; Reviews</a>
+                <a href="/contact/" class="block hover:text-blue-600 hover:underline">Contacts</a>
+            </div>
+        </div>
+
+        <a href="/notifications/" class="block hover:text-blue-600 font-semibold hover:underline">Notifications</a>
+    </div>
+
+
+    <script>
+        document.getElementById('mobile-menu-button').addEventListener('click', function(){
+           document.getElementById('mobile-menu').classList.toggle('hidden'); 
+        });
+    </script>
+</nav>

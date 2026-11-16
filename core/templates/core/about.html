@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="bg-gray-50 py-16">
+  <div class="max-w-5xl mx-auto text-center px-6">
+    
+    <!-- Rectangular Logo -->
+    <div class="flex justify-center mb-6">
+      <img src="{% static 'images/logos/labond_logo_1.png' %}" 
+           alt="La'Bond Logo" 
+           class="h-20 w-20">
+    </div>
+
+    <h1 class="text-4xl font-bold text-gray-900">
+      LA’BOND <span class="text-indigo-600">(We Connect)</span>
+    </h1>
+    <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+      --- Not just fabric, it’s family. ---
+    </p>
+  </div>
+</section>
+
+
+<!-- Vision -->
+<section class="py-16 max-w-5xl mx-auto px-6">
+  <h2 class="text-3xl font-bold text-gray-900 text-center mb-6">Our Vision</h2>
+  <p class="text-lg text-gray-700 leading-relaxed text-center max-w-3xl mx-auto">
+    To redefine simplicity and luxury through connection — becoming the most trusted t-shirt brand 
+    that is more than clothing, but a symbol of unity, family, and timeless elegance. 
+    At LA’BOND, we see a world where every individual feels connected, valued, and celebrated 
+    through what they wear.
+  </p>
+</section>
+
+<!-- Mission -->
+<section class="bg-white py-16">
+  <div class="max-w-5xl mx-auto px-6">
+    <h2 class="text-3xl font-bold text-gray-900 text-center mb-6">Our Mission</h2>
+    <p class="text-lg text-gray-700 leading-relaxed text-center max-w-3xl mx-auto mb-10">
+      At LA’BOND, our mission is to create more than just t-shirts. 
+      We craft experiences wrapped in elegance — each piece presented in our signature black-and-white 
+      design and delivered in a branded LA’BOND gift bag, symbolizing care, thoughtfulness, and pride.
+    </p>
+    <ul class="grid md:grid-cols-2 gap-6 text-gray-700 text-lg">
+      <li class="bg-gray-50 p-6 rounded-lg shadow">
+        ✅ Provide premium, branded black and white t-shirts that merge comfort, class, and lasting quality.
+      </li>
+      <li class="bg-gray-50 p-6 rounded-lg shadow">
+        ✅ Build lasting bonds with our customers by treating them as family, not just clients.
+      </li>
+      <li class="bg-gray-50 p-6 rounded-lg shadow">
+        ✅ Elevate everyday essentials into meaningful luxury — proving that simplicity can be the ultimate sophistication.
+      </li>
+      <li class="bg-gray-50 p-6 rounded-lg shadow">
+        ✅ Embody our promise: “not just fabric, it’s family.”
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="py-16 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">Our Team</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Team Member -->
+      <div class="bg-white rounded-lg shadow p-6 text-center">
+        <img src="{% static 'images/profiles/john.jpg' %}" alt="Manager" 
+          class="w-24 h-24 mx-auto rounded-full mb-4">
+        <h3 class="text-xl font-semibold">JOHN NEWTON OMULAKO</h3>
+        <p class="text-sm text-indigo-500 font-bold">--- Manager ---</p>
+        <p class="mt-3 text-gray-600 text-sm">
+          Visionary leader ensuring every detail at La’Bond reflects elegance, connection, and excellence.
+        </p>
+      </div>
+      <!-- Team Member -->
+      <div class="bg-white rounded-lg shadow p-6 text-center">
+        <img src="{% static 'images/profiles/sansa.jpg' %}" alt="Creative Director" 
+          class="w-24 h-24 mx-auto rounded-full mb-4">
+        <h3 class="text-xl font-semibold">SHERRY OMULAKO</h3>
+        <p class="text-sm text-indigo-500 font-bold">--- Creative Director ---</p>
+        <p class="mt-3 text-gray-600 text-sm">
+          Turning simple ideas into timeless designs that speak of family, identity, and pride.
+        </p>
+      </div>
+      <!-- Team Member -->
+      <div class="bg-white rounded-lg shadow p-6 text-center">
+        <img src="{% static 'images/profiles/musa.jpg' %}" alt="Developer" 
+          class="w-24 h-24 mx-auto rounded-full mb-4">
+        <h3 class="text-xl font-semibold">SAMMUEL MULWA</h3>
+        <p class="text-sm text-indigo-500 font-bold">--- Lead Developer ---</p>
+        <p class="mt-3 text-gray-600 text-sm">
+          Building the digital heartbeat of La’Bond, ensuring smooth experiences that connect us all.
+        </p>
+      </div>
+    </div>
+
+    <!-- Button -->
+    <div class="text-center mt-12">
+      <a href="{% url 'labond_team:list' %}" 
+         class="inline-block px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow hover:bg-blue-700 transition">
+        Meet the Whole Team
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- Core Values -->
+<section class="py-16 max-w-6xl mx-auto px-6">
+  <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">Our Core Values</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="bg-white p-6 rounded-lg shadow text-center">
+      <h3 class="text-xl font-semibold text-indigo-600">Connection</h3>
+      <p class="mt-2 text-gray-600">Luxury is found in how deeply we connect with our clients, making them feel like family.</p>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow text-center">
+      <h3 class="text-xl font-semibold text-indigo-600">Excellence</h3>
+      <p class="mt-2 text-gray-600">Every stitch, every package, every detail is crafted with precision and pride.</p>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow text-center">
+      <h3 class="text-xl font-semibold text-indigo-600">Authenticity</h3>
+      <p class="mt-2 text-gray-600">We stand for originality and sincerity, reflecting who we are and who we serve.</p>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow text-center">
+      <h3 class="text-xl font-semibold text-indigo-600">Family</h3>
+      <p class="mt-2 text-gray-600">At La’Bond, you’re never just a customer — you’re part of something greater.</p>
+    </div>
+    <div class="bg-white p-6 rounded-lg shadow text-center">
+      <h3 class="text-xl font-semibold text-indigo-600">Innovation</h3>
+      <p class="mt-2 text-gray-600">
+        We embrace creativity and forward-thinking, ensuring La’Bond stays timeless while evolving with modern style and technology.
+      </p>
+    </div>    
+    <div class="bg-white p-6 rounded-lg shadow text-center">
+      <h3 class="text-xl font-semibold text-indigo-600">Legacy</h3>
+      <p class="mt-2 text-gray-600 max-w-2xl mx-auto">
+        We are not building for today alone. Every product and every relationship is a step toward a timeless legacy.
+      </p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

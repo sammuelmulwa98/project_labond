@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% load notification_tags %}
+
+<section class="max-w-5xl mx-auto px-6 py-12">
+    <h2 class="text-3xl font-bold text-center text-gray-900 mb-8">Notifications</h2>
+
+    <!-- Tabs -->
+    <div class="flex justify-center space-x-6 border-b border-gray-200 mb-6">
+        <button onclick="switchTab('user')" 
+            id="tab-user"
+            class="py-2 px-4 text-indigo-600 border-b-2 border-indigo-600 font-semibold">
+            My Notifications
+        </button>
+        <button onclick="switchTab('general')" 
+            id="tab-general"
+            class="py-2 px-4 text-gray-600 hover:text-indigo-600">
+            General Notifications
+        </button>
+    </div>
+
+    <!-- User Notifications -->
+    <div id="content-user" class="space-y-4">
+        {% if user_notifications %}
+            <div class="flex justify-end mb-4">
+                <a href="{% url 'notifications:mark_all_as_read' %}"
+                    class="bg-indigo-600 text-white px-4 py-2 rounded text-sm hover:bg-indigo-700">
+                    Mark All as Read
+                </a>
+            </div>
+            {% for note in user_notifications %}
+                <div class="bg-white shadow rounded-lg p-4 flex justify-between items-center">
+                    <div>    
+                        <p class="text-gray-800">{{ note.message }}</p>
+                        <span class="text-xs text-gray-500">{{ note.created_at|date:"M d, Y H:i" }}</span>
+                    </div>
+                    <div class="space-x-2">
+                        {% if note.is_read %}
+                            <a href="{% url 'notifications:mark_notification' note.pk 'unread' %}"
+                            class="text-sm text-yellow-600 hover:underline">Mark Unread</a>
+                        {% else %}
+                            <a href="{% url 'notifications:mark_notification' note.pk 'read' %}"
+                            class="text-sm text-green-600 hover:underline">Mark Read</a>
+                        {% endif %}
+                    </div>
+                </div>    
+            {% endfor %}
+        {% else %}
+        <p class="text-gray-500 text-center">No personal notifications yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- General Notifications -->
+    <div id="content-general" class="space-y-4 hidden">
+        {% if general_notifications %}
+            {% for note in general_notifications %}
+                {% if not note|is_dismissed_for:request.user %}
+                    <div class="bg-white shadow rounded-lg p-4 flex justify-between items-center">
+                        <div>
+                            <p class="text-gray-800">{{ note.message }}</p>
+                            <span class="text-xs text-gray-500">{{ note.created_at|date:"M d, Y H:i" }}</span>
+                        </div>
+                        <div>
+                            <a href="{% url 'notifications:dismiss_general' note.pk %}"
+                            class="text-sm text-red-600 hover:underline">Dismiss</a>
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% else %}
+        <p class="text-gray-500 text-center">No general updates yet.</p>
+        {% endif %}
+    </div>
+</section>
+
+<script>
+    function switchTab(tab) {
+        const userTab = document.getElementById("content-user");
+        const generalTab = document.getElementById("content-general");
+        const tabUserBtn = document.getElementById("tab-user");
+        const tabGeneralBtn = document.getElementById("tab-general");
+
+        if (tab === "user") {
+            userTab.classList.remove("hidden");
+            generalTab.classList.add("hidden");
+            tabUserBtn.classList.add("text-indigo-600", "border-b-2", "border-indigo-600");
+            tabGeneralBtn.classList.remove("text-indigo-600", "border-b-2", "border-indigo-600");
+            tabGeneralBtn.classList.add("text-gray-600");
+        } else {
+            generalTab.classList.remove("hidden");
+            userTab.classList.add("hidden");
+            tabGeneralBtn.classList.add("text-indigo-600", "border-b-2", "border-indigo-600");
+            tabUserBtn.classList.remove("text-indigo-600", "border-b-2", "border-indigo-600");
+            tabUserBtn.classList.add("text-gray-600");
+        }
+    }
+</script>
+
+{% endblock %}

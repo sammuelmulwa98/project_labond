@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-6 py-12">
+    <h2 class="text-3xl font-bold text-center text-gray-900 mb-8">User Profile</h2>
+
+    <!-- Tabs -->
+    <div class="flex justify-center space-x-6 border-b border-gray-200 mb-6">
+        <button onclick="switchTab('view')" 
+            id="tab-view"
+            class="py-2 px-4 text-indigo-600 border-b-2 border-indigo-600 font-semibold">
+            My Profile
+        </button>
+        <button onclick="switchTab('update')" 
+            id="tab-update"
+            class="py-2 px-4 text-gray-600 hover:text-indigo-600">
+            Update Profile
+        </button>
+    </div>
+
+    <!-- My Profile -->
+    <div id="content-view" class="space-y-6">
+        <div class="bg-white shadow rounded-lg p-6">
+            <div class="flex items-center space-x-6">
+                <img src="{{ user.profile.profile_picture.url }}" 
+                    alt="{{ user.username }}" 
+                    class="w-20 h-20 rounded-full border-2 border-gray-300">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900">
+                        {{ user.get_full_name|default:"N/A" }}
+                    </h3>
+                    <p class="text-gray-600">@{{ user.username }}</p>
+                </div>
+            </div>
+
+            <!-- User Info -->
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-indigo-700">Email</label>
+                    <p class="text-gray-900">{{ user.email|default:"N/A" }}</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-indigo-700">Phone Number</label>
+                    <p class="text-gray-900">{{ user.profile.phone_number|default:"N/A" }}</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-indigo-700">Location</label>
+                    <p class="text-gray-900">{{ user.profile.location|default:"N/A" }}</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-indigo-700">Bio</label>
+                    <p class="text-gray-900">{{ user.profile.bio|default:"N/A" }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Profile -->
+    <div id="content-update" class="space-y-6 hidden">
+        <div class="bg-white shadow rounded-lg p-6">
+            <form method="post" enctype="multipart/form-data" class="space-y-4">
+                {% csrf_token %}
+
+                <!-- Profile Picture -->
+                <div>
+                    <label class="block text-sm font-medium text-indigo-700">Profile Picture</label>
+                    <input type="file" name="profile_picture" accept="image/*"
+                        class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm">
+                </div>
+
+                <!-- Full Name -->
+                <div>
+                    <label class="block text-sm font-medium text-indigo-700">Full Name</label>
+                    <input type="text" name="full_name" value="{{ user.get_full_name }}"
+                        class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm">
+                </div>
+
+                <!-- Username (read-only) -->
+                <div>
+                    <label class="block text-sm font-medium text-indigo-700">Username</label>
+                    <input type="text" value="{{ user.username }}" readonly
+                        class="mt-1 block w-full border border-gray-200 rounded-md bg-gray-100 cursor-not-allowed">
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label class="block text-sm font-medium text-indigo-700">Email</label>
+                    <input type="email" name="email" value="{{ user.email }}"
+                        class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm">
+                </div>
+
+                <!-- Phone Number -->
+                <div>
+                    <label class="block text-sm font-medium text-indigo-700">Phone Number</label>
+                    <input type="text" name="phone_number" value="{{ user.profile.phone_number }}"
+                        class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm">
+                </div>
+
+                <!-- Location -->
+                <div>
+                    <label class="block text-sm font-medium text-indigo-700">Location</label>
+                    <input type="text" name="location" value="{{ user.profile.location }}"
+                        class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm">
+                </div>
+
+                <!-- Bio -->
+                <div>
+                    <label class="block text-sm font-medium text-indigo-700">Bio</label>
+                    <textarea name="bio" rows="4"
+                        class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm">{{ user.profile.bio }}
+                    </textarea>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex space-x-4">
+                    <button type="submit"
+                        class="flex-1 bg-indigo-600 text-white px-4 py-2 rounded hover:bg-indigo-700">
+                        Update
+                    </button>
+                    <button type="reset"
+                        class="flex-1 bg-gray-300 text-gray-800 px-4 py-2 rounded hover:bg-gray-400">
+                        Clear
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script>
+    function switchTab(tab) {
+        const viewTab = document.getElementById("content-view");
+        const updateTab = document.getElementById("content-update");
+        const tabViewBtn = document.getElementById("tab-view");
+        const tabUpdateBtn = document.getElementById("tab-update");
+
+        if (tab === "view") {
+            viewTab.classList.remove("hidden");
+            updateTab.classList.add("hidden");
+            tabViewBtn.classList.add("text-indigo-600", "border-b-2", "border-indigo-600");
+            tabUpdateBtn.classList.remove("text-indigo-600", "border-b-2", "border-indigo-600");
+            tabUpdateBtn.classList.add("text-gray-600");
+        } else {
+            updateTab.classList.remove("hidden");
+            viewTab.classList.add("hidden");
+            tabUpdateBtn.classList.add("text-indigo-600", "border-b-2", "border-indigo-600");
+            tabViewBtn.classList.remove("text-indigo-600", "border-b-2", "border-indigo-600");
+            tabViewBtn.classList.add("text-gray-600");
+        }
+    }
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La'Bond</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="shadow">
+        {% include "partials/navbar.html" %}   
+    </header>
+
+    <!-- Flash Messages -->
+    {% if messages %}
+        <div id="messages-container" class="max-w-3xl mx-auto mt-4 px-4 space-y-2">
+            {% for message in messages %}
+                <div 
+                    class="flash-message mb-2 p-4 rounded-lg shadow-md transition-opacity duration-700 
+                    {% if message.tags == 'success' %}
+                        bg-green-100 text-green-800 border border-green-300
+                    {% elif message.tags == 'error' %}
+                        bg-red-100 text-red-800 border border-red-300
+                    {% elif message.tags == 'warning' %}
+                        bg-yellow-100 text-yellow-800 border border-yellow-300
+                    {% else %}
+                        bg-blue-100 text-blue-800 border border-blue-300
+                    {% endif %}
+                    ">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-200">
+        {% include "partials/footer.html" %}
+    </footer>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 w-full bg-gray-900 text-white py-4 px-6 
+        flex flex-col md:flex-row justify-between items-center shadow-lg hidden">
+        <p class="text-sm mb-2 md:mb-0">
+            We use cookies to improve your browsing experience. By clicking "Accept", you consent to our use of cookies. 
+            <a href="{% url 'legal:cookies' %}" class="underline">Learn more</a>.
+        </p>
+        <div class="flex space-x-4">
+            <button onclick="acceptCookies()" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded text-sm">Accept</button>
+            <button onclick="rejectCookies()" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-sm">Reject</button>
+        </div>
+    </div>
+
+    <script>
+        function setCookie(name, value, days) {
+            let expires = "";
+            if (days) {
+                const date = new Date();
+                date.setTime(date.getTime() + (days*24*60*60*1000));
+                expires = "; expires=" + date.toUTCString();
+            }
+            document.cookie = name + "=" + (value || "")  + expires + "; path=/";
+        }
+  
+        function getCookie(name) {
+            const nameEQ = name + "=";
+            const ca = document.cookie.split(';');
+            for(let i=0;i < ca.length;i++) {
+                let c = ca[i];
+                while (c.charAt(0)==' ') c = c.substring(1,c.length);
+                if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
+            }
+            return null;
+        }
+  
+        function acceptCookies() {
+            setCookie("cookie_consent", "accepted", 365);
+            document.getElementById("cookie-banner").style.display = "none";
+        }
+  
+        function rejectCookies() {
+            setCookie("cookie_consent", "rejected", 365);
+            document.getElementById("cookie-banner").style.display = "none";
+        }
+  
+        window.onload = function() {
+            const consent = getCookie("cookie_consent");
+            if (!consent) {
+                document.getElementById("cookie-banner").style.display = "flex";
+            }
+        };
+    </script>
+
+    <script>
+        // Auto-dismiss flash messages
+        document.addEventListener("DOMContentLoaded", function () {
+            const messages = document.querySelectorAll(".flash-message");
+            messages.forEach((msg) => {
+                setTimeout(() => {
+                    msg.style.opacity = "0";
+                    setTimeout(() => msg.remove(), 700); // wait for fade-out before removing
+                }, 5000); // 5 seconds
+            });
+        });
+    </script>
+
+    <script src="https://kit.fontawesome.com/44b437af10.js" crossorigin="anonymous"></script>
+
+</body>
+</html>
